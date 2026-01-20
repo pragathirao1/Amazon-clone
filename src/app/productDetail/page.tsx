@@ -5,11 +5,14 @@ import { useSearchParams } from 'next/navigation';
 import Header from '../../components/Header';
 import Image from 'next/image';
 
+import { useCart } from '../../context/CartContext';
+
 function ProductDetailContent() {
     const searchParams = useSearchParams();
     const productId = searchParams.get('productId');
     const [product, setProduct] = useState<any>(null);
     const [loading, setLoading] = useState(true);
+    const { addToCart } = useCart();
 
     useEffect(() => {
         if (!productId) {
@@ -63,7 +66,12 @@ function ProductDetailContent() {
                 <div style={{ lineHeight: '1.6', color: '#333' }}>
                     {product.description}
                 </div>
-                <button className="add-to-cart">Add to Cart</button>
+                <button
+                    className="add-to-cart"
+                    onClick={() => addToCart(product)}
+                >
+                    Add to Cart
+                </button>
             </div>
         </div>
     );
